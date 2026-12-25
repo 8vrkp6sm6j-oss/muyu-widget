@@ -1,0 +1,9 @@
+workflows:
+  ios:
+    platform: ios
+    labels: [xcode]
+    steps:
+      - name: Build widget IPA
+        script: bash scripts/build.sh
+    artifacts:
+      - MuyuWidget.ipa
