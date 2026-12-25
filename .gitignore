@@ -2,3 +2,4 @@ Payload/
 build/
 *.ipa
 .DS_Store
+poll.py

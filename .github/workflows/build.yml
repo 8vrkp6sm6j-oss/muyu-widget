@@ -3,23 +3,45 @@ name: build-widget
 on:
   workflow_dispatch:
 
+concurrency:
+  group: build-widget
+  cancel-in-progress: false
+
 jobs:
   build:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Toolchain probe
+      - name: Toolchain probe (${{ matrix.os }})
         run: |
           xcodebuild -version
           swift --version
           xcrun --sdk iphoneos --show-sdk-path
 
-      - name: Build widget IPA
+      - name: Build widget IPA (${{ matrix.os }})
         run: bash scripts/build.sh
 
       - uses: actions/upload-artifact@v4
         with:
-          name: muyu-widget-ipa
+          name: muyu-widget-ipa-${{ matrix.os }}
+          path: MuyuWidget.ipa
+          retention-days: 30
+
+  getmac:
+    runs-on: getmac
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build widget IPA (getmac)
+        run: bash scripts/build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: muyu-widget-ipa-getmac
           path: MuyuWidget.ipa
           retention-days: 30
