@@ -25,6 +25,7 @@ xcrun swiftc \
 xcrun swiftc \
   -target arm64-apple-ios17.0 \
   -sdk "$SDK" \
+  -application-extension \
   -framework WidgetKit -framework SwiftUI -framework Combine -framework Foundation \
   -o "$EX/MuyuWidgetExtension" \
   widget/Sources/MuyuWidget.swift
